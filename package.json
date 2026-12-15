@@ -1,0 +1,16 @@
+{
+  "name": "my-space",
+  "version": "1.0.0",
+  "private": true,
+  "description": "My Space - 聊天/朋友圈/音乐 一体化页面，含网易云音乐后端",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "NeteaseCloudMusicApi": "^4.32.0"
+  }
+}

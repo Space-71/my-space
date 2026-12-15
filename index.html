@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Space</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/report.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- ===== 首页 ===== -->
+    <div id="page-home" class="page active">
+      <!-- 实时时钟 -->
+      <div class="clock-card">
+        <div class="clock-date" id="clock-date"></div>
+        <div class="clock-time" id="clock-time"></div>
+        <div class="clock-weekday" id="clock-weekday"></div>
+      </div>
+
+      <!-- 迷你音乐播放器 -->
+      <div class="music-player-mini" id="music-mini">
+        <div class="mini-album-art" id="mini-album">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2"/>
+            <circle cx="32" cy="32" r="8" fill="currentColor"/>
+            <line x1="32" y1="24" x2="46" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="mini-info">
+          <div class="mini-title" id="mini-title">未在播放</div>
+          <div class="mini-artist" id="mini-note">点击音乐App添加歌曲</div>
+        </div>
+        <div class="mini-controls">
+          <button class="neu-btn-icon" id="mini-prev" title="上一首">
+            <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" fill="currentColor"/></svg>
+          </button>
+          <button class="neu-btn-icon play-btn" id="mini-play" title="播放/暂停">
+            <svg viewBox="0 0 24 24" id="mini-play-icon"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          </button>
+          <button class="neu-btn-icon" id="mini-next" title="下一首">
+            <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <div class="mini-progress">
+          <div class="mini-progress-bar" id="mini-progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- App 图标网格 -->
+      <div class="app-grid">
+        <div class="app-icon" data-app="chat">
+          <div class="app-icon-inner">
+            <svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><polygon points="18,38 24,44 30,38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="16" cy="24" r="3" fill="currentColor"/><circle cx="24" cy="24" r="3" fill="currentColor"/><circle cx="32" cy="24" r="3" fill="currentColor"/></svg>
+          </div>
+          <span class="app-label">聊天</span>
+        </div>
+        <div class="app-icon" data-app="moments">
+          <div class="app-icon-inner">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="16" r="3" fill="currentColor"/><circle cx="16" cy="30" r="3" fill="currentColor"/><circle cx="32" cy="30" r="3" fill="currentColor"/><line x1="24" y1="19" x2="16" y2="27" stroke="currentColor" stroke-width="2"/><line x1="24" y1="19" x2="32" y2="27" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <span class="app-label">朋友圈</span>
+        </div>
+        <div class="app-icon" data-app="report">
+          <div class="app-icon-inner">
+            <svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="16" y1="16" x2="32" y2="16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="16" y1="24" x2="32" y2="24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="16" y1="32" x2="24" y2="32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <span class="app-label">报备</span>
+        </div>
+        <div class="app-icon" data-app="mail">
+          <div class="app-icon-inner">
+            <svg viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><polyline points="6,14 24,28 42,14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="app-label">来信</span>
+        </div>
+        <div class="app-icon" data-app="calendar">
+          <div class="app-icon-inner">
+            <svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="6" y1="18" x2="42" y2="18" stroke="currentColor" stroke-width="2.5"/><line x1="16" y1="4" x2="16" y2="12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="32" y1="4" x2="32" y2="12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><text x="24" y="37" text-anchor="middle" font-size="14" fill="currentColor" font-weight="600">24</text></svg>
+          </div>
+          <span class="app-label">日历</span>
+        </div>
+        <div class="app-icon" data-app="music">
+          <div class="app-icon-inner">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 16v14c0 2-1.5 3-3.5 3s-3.5-1-3.5-3 1.5-3 3.5-3c1 0 2 .3 2.5.8V20l12-3v10c0 2-1.5 3-3.5 3s-3.5-1-3.5-3 1.5-3 3.5-3c1 0 2 .3 2.5.8V16l-10 2.5z" fill="currentColor"/></svg>
+          </div>
+          <span class="app-label">音乐</span>
+        </div>
+        <div class="app-icon" data-app="game">
+          <div class="app-icon-inner">
+            <svg viewBox="0 0 48 48"><rect x="4" y="14" width="40" height="24" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="26" r="3" fill="currentColor"/><circle cx="32" cy="26" r="3" fill="currentColor"/><line x1="20" y1="18" x2="28" y2="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="24" y1="14" x2="24" y2="22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <span class="app-label">游戏</span>
+        </div>
+        <div class="app-icon" data-app="settings">
+          <div class="app-icon-inner">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M24 4v4M24 40v4M4 24h4M40 24h4M9.9 9.9l2.8 2.8M35.3 35.3l2.8 2.8M9.9 38.1l2.8-2.8M35.3 12.7l2.8-2.8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <span class="app-label">设置</span>
+        </div>
+        <div class="app-icon" data-app="more">
+          <div class="app-icon-inner">
+            <svg viewBox="0 0 48 48"><circle cx="14" cy="24" r="3" fill="currentColor"/><circle cx="24" cy="24" r="3" fill="currentColor"/><circle cx="34" cy="24" r="3" fill="currentColor"/></svg>
+          </div>
+          <span class="app-label">更多</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 音乐App页面 ===== -->
+    <div id="page-music" class="page">
+      <div class="page-header">
+        <button class="neu-btn-icon back-btn" id="music-back">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2 class="page-title">音乐</h2>
+        <button class="neu-btn-icon" id="music-add-btn" title="添加歌曲">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+        <button class="neu-btn-icon" id="music-cloud-btn" title="网易云搜歌" style="display:none">
+          <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <!-- 当前播放歌曲信息 -->
+      <div class="music-now-playing" id="music-now-playing">
+        <div class="music-disc" id="music-disc">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="15" fill="currentColor"/><circle cx="60" cy="60" r="8" fill="#e8ecf1"/></svg>
+        </div>
+        <div class="music-song-info">
+          <div class="music-song-title" id="music-song-title">未选择歌曲</div>
+          <div class="music-song-note" id="music-song-note"></div>
+        </div>
+      </div>
+
+      <!-- 播放进度 -->
+      <div class="music-progress">
+        <span class="music-time" id="music-current-time">00:00</span>
+        <div class="music-progress-track" id="music-progress-track">
+          <div class="music-progress-fill" id="music-progress-fill"></div>
+          <div class="music-progress-thumb" id="music-progress-thumb"></div>
+        </div>
+        <span class="music-time" id="music-duration">00:00</span>
+      </div>
+
+      <!-- 播放控制 -->
+      <div class="music-controls">
+        <button class="neu-btn-icon mode-btn" id="music-mode" title="播放模式">
+          <svg viewBox="0 0 24 24" id="music-mode-icon"><path d="M7 7h10v2H7zm0 8h10v2H7zm2-4l4 3-4 3V11z" fill="currentColor"/></svg>
+        </button>
+        <button class="neu-btn-icon" id="music-prev">
+          <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" fill="currentColor"/></svg>
+        </button>
+        <button class="neu-btn-play" id="music-play">
+          <svg viewBox="0 0 24 24" id="music-play-icon"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        </button>
+        <button class="neu-btn-icon" id="music-next">
+          <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z" fill="currentColor"/></svg>
+        </button>
+        <button class="neu-btn-icon fav-btn" id="music-fav" title="收藏">
+          <svg viewBox="0 0 24 24" id="music-fav-icon"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+      </div>
+
+      <!-- 音量控制 -->
+      <div class="music-volume">
+        <svg viewBox="0 0 24 24" class="volume-icon"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" fill="currentColor"/></svg>
+        <div class="music-progress-track volume-track" id="music-volume-track">
+          <div class="music-progress-fill" id="music-volume-fill"></div>
+          <div class="music-progress-thumb" id="music-volume-thumb"></div>
+        </div>
+      </div>
+
+      <!-- 音乐源入口 -->
+      <div class="music-source-bar" id="music-source-bar">
+        <div class="music-source-status" id="music-source-status">
+          <span class="music-source-icon">🎵</span>
+          <span class="music-source-text">网易云音乐</span>
+          <span class="music-source-arrow">›</span>
+        </div>
+        <span class="music-source-login-hint" id="music-source-hint">点击登录</span>
+      </div>
+
+      <!-- 歌单标签 -->
+      <div class="playlist-tabs" id="playlist-tabs">
+        <button class="neu-tab active" data-tab="all">全部</button>
+        <button class="neu-tab" data-tab="favorites">我的收藏</button>
+        <button class="neu-tab" data-tab="default">默认歌单</button>
+      </div>
+
+      <!-- 播放模式选择 -->
+      <div class="play-mode-bar">
+        <button class="neu-btn-sm active" data-mode="list">列表播放</button>
+        <button class="neu-btn-sm" data-mode="single">单曲循环</button>
+        <button class="neu-btn-sm" data-mode="shuffle">随机播放</button>
+      </div>
+
+      <!-- 歌曲列表 -->
+      <div class="song-list" id="song-list">
+        <div class="song-list-empty">暂无歌曲，点击右上角 + 添加</div>
+      </div>
+    </div>
+
+    <!-- ===== 报备App页面 ===== -->
+    <div id="page-report" class="report-page">
+      <div class="report-bg"></div>
+      <div class="report-bg-overlay"></div>
+      <button class="report-back-btn" id="report-back" title="返回">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="report-settings-btn" id="report-settings-btn" title="设置">🤍</button>
+      <div class="report-content">
+        <div class="glass-card" id="glass-card">
+          <div class="glass-card-inner">
+            <div class="glass-top-text" id="report-besa">𝓑𝓮𝓼𝓪 𝓽𝓾 𝓪𝓵𝓲𝓮𝓷𝓽𝓸...</div>
+
+            <div class="glass-preview">
+              <img id="report-preview-img" src="" alt="" style="display:none">
+              <div class="glass-preview-overlay">
+                <div class="glass-preview-info">
+                  <div class="glass-preview-location" id="report-location"></div>
+                  <div class="glass-preview-activity" id="report-activity"></div>
+                  <div class="glass-preview-status" id="report-status"></div>
+                </div>
+                <button class="glass-kaelis-btn" id="glass-kaelis-btn">𝓚𝓪𝓮𝓵𝓲𝓼</button>
+              </div>
+            </div>
+
+            <div class="glass-footer">
+              <div class="glass-footer-left">
+                <div class="glass-weather" id="report-weather"></div>
+                <div class="glass-mood" id="report-mood"></div>
+                <div class="glass-times">
+                  <span class="glass-time" id="report-starttime"></span>
+                  <span class="glass-time" id="report-duration"></span>
+                </div>
+              </div>
+              <button class="glass-like-btn" id="glass-like-btn" title="收藏">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 设置页面 -->
+    <div id="report-settings" class="report-subpage">
+      <div class="report-subpage-header">
+        <button class="report-subpage-back" id="settings-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="report-subpage-title">设置</span>
+      </div>
+      <div class="report-subpage-body">
+        <div class="kaelis-menu">
+          <div class="kaelis-menu-item" id="settings-reply">回复库<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="kaelis-menu-item" id="settings-history">历史<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="kaelis-menu-item" id="settings-favorites">收藏<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="kaelis-menu-item" id="settings-bg">背景<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="kaelis-menu-item" id="settings-theme">美化<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 回复库页面 -->
+    <div id="report-reply-library" class="report-subpage">
+      <div class="report-subpage-header">
+        <button class="report-subpage-back" id="reply-library-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="report-subpage-title">回复库</span>
+      </div>
+      <div class="report-subpage-body">
+        <div class="reply-list">
+          <div class="reply-category-item" id="reply-cat-location">地点 <span class="reply-category-count" id="reply-count-location">0 条</span></div>
+          <div class="reply-category-item" id="reply-cat-activity">活动 <span class="reply-category-count" id="reply-count-activity">0 条</span></div>
+          <div class="reply-category-item" id="reply-cat-status">状态 <span class="reply-category-count" id="reply-count-status">0 条</span></div>
+          <div class="reply-category-item" id="reply-cat-mood">心声 <span class="reply-category-count" id="reply-count-mood">0 条</span></div>
+          <div class="reply-category-item" id="reply-cat-weather">天气 <span class="reply-category-count" id="reply-count-weather">0 条</span></div>
+          <div class="reply-category-item" id="reply-cat-comments">留言 <span class="reply-category-count" id="reply-count-comments">0 条</span></div>
+          <div class="reply-category-item" id="reply-cat-images">图片 <span class="reply-category-count" id="reply-count-images">0 条</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 回复库详情页（字卡管理） -->
+    <div id="reply-detail-page" class="reply-detail-page" data-category="">
+      <div class="reply-detail-header">
+        <button class="report-subpage-back" id="reply-detail-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="report-subpage-title" id="reply-detail-title"></span>
+      </div>
+      <div class="reply-detail-body">
+        <div class="reply-input-area">
+          <textarea class="reply-textarea" id="reply-detail-textarea" placeholder="每行一个字卡，可一次输入多行"></textarea>
+        </div>
+        <div class="reply-detail-footer">
+          <button class="reply-detail-btn" id="reply-detail-view">详情</button>
+          <button class="reply-detail-btn primary" id="reply-detail-add">添加</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 字卡列表 -->
+    <div id="reply-cards-list" class="reply-cards-list" data-category="">
+      <div class="reply-cards-list-header">
+        <button class="report-subpage-back" id="reply-cards-list-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="report-subpage-title" id="reply-cards-list-title">字卡列表</span>
+      </div>
+      <div class="reply-cards-list-body" id="reply-cards-list-body"></div>
+    </div>
+
+    <!-- 图片管理页 -->
+    <div id="reply-images-page" class="reply-images-page">
+      <div class="reply-images-header">
+        <button class="report-subpage-back" id="reply-images-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="report-subpage-title">图片</span>
+        <button class="glass-header-btn" id="reply-images-add">添加</button>
+        <button class="glass-header-btn" id="reply-images-gallery-btn">图库</button>
+        <input type="file" id="reply-images-input" accept="image/*" multiple hidden>
+      </div>
+      <div class="reply-images-gallery" id="images-gallery"></div>
+    </div>
+
+    <!-- 图片删除确认 -->
+    <div id="img-delete-confirm" class="reply-image-delete-overlay">
+      <div class="reply-image-delete-dialog">
+        <p>是否删除该图片</p>
+        <div class="reply-image-delete-btns">
+          <button id="img-delete-yes" class="danger">是</button>
+          <button id="img-delete-no">否</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 背景设置页 -->
+    <div id="report-bg-settings" class="report-subpage">
+      <div class="report-subpage-header">
+        <button class="report-subpage-back" id="bg-settings-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="report-subpage-title">背景</span>
+      </div>
+      <div class="report-subpage-body">
+        <div class="bg-settings-top">
+          <button class="glass-header-btn" id="bg-add-btn">添加</button>
+          <button class="glass-header-btn" id="bg-reset-btn">重置</button>
+          <input type="file" id="bg-input" accept="image/*" multiple hidden>
+        </div>
+        <div class="bg-gallery" id="bg-gallery"></div>
+      </div>
+    </div>
+
+    <!-- 美化设置页 -->
+    <div id="report-theme-settings" class="report-subpage">
+      <div class="report-subpage-header">
+        <button class="report-subpage-back" id="theme-settings-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="report-subpage-title">美化</span>
+      </div>
+      <div class="report-subpage-body">
+        <div class="theme-top-bar">
+          <button class="glass-header-btn" id="theme-add-btn">添加</button>
+          <button class="glass-header-btn" id="theme-schemes-btn">方案</button>
+          <button class="glass-header-btn" id="theme-reset-btn">重置</button>
+        </div>
+        <div class="theme-input-area">
+          <textarea class="reply-textarea theme-textarea" id="theme-textarea" placeholder="输入自定义 CSS 代码..."></textarea>
+        </div>
+        <div class="reply-detail-footer">
+          <button class="reply-detail-btn primary" id="theme-save-btn">保存</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 美化方案页 -->
+    <div id="report-theme-schemes" class="report-subpage">
+      <div class="report-subpage-header">
+        <button class="report-subpage-back" id="theme-schemes-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="report-subpage-title">方案</span>
+      </div>
+      <div class="report-subpage-body">
+        <div class="theme-schemes-list" id="theme-schemes-list"></div>
+      </div>
+    </div>
+
+    <!-- 历史页面 -->
+    <div id="report-history" class="timeline-page">
+      <div class="timeline-header">
+        <button class="report-subpage-back" id="history-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="report-subpage-title">历史</span>
+      </div>
+      <div class="timeline-body" id="history-body"></div>
+    </div>
+
+    <!-- 收藏页面 -->
+    <div id="report-favorites" class="timeline-page">
+      <div class="timeline-header">
+        <button class="report-subpage-back" id="favorites-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="report-subpage-title">收藏</span>
+      </div>
+      <div class="timeline-body" id="favorites-body"></div>
+    </div>
+
+    <!-- 留言查看页 -->
+    <div id="report-comments-view" class="report-subpage">
+      <div class="report-subpage-header">
+        <button class="report-subpage-back" id="comments-view-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="report-subpage-title" id="comments-view-title">留言</span>
+      </div>
+      <div class="report-subpage-body">
+        <div class="comments-list" id="comments-list"></div>
+      </div>
+    </div>
+
+    <!-- 大图详情 -->
+    <div id="report-detail-overlay" class="report-detail-overlay">
+      <button class="report-detail-close" id="report-detail-close">✕</button>
+      <img id="report-detail-img" class="report-detail-image" src="" alt="">
+      <button class="report-detail-save" id="report-detail-save">保存</button>
+    </div>
+
+    <!-- ===== 聊天App页面 ===== -->
+    <div id="page-chat" class="chat-page">
+      <!-- 顶部导航 -->
+      <div class="chat-nav">
+        <button class="chat-nav-back" id="chat-back">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-nav-title" id="chat-nav-title">对方昵称</span>
+        <span class="chat-nav-typing" id="chat-nav-typing">对方正在输入...</span>
+        <button class="chat-nav-settings" id="chat-nav-settings-btn" title="设置">✜</button>
+      </div>
+
+      <!-- 消息列表 -->
+      <div class="chat-messages" id="chat-messages"></div>
+
+      <!-- 表情面板 -->
+      <div class="chat-emoji-panel" id="chat-emoji-panel">
+        <div class="chat-emoji-grid" id="chat-emoji-grid"></div>
+      </div>
+
+      <!-- 加号面板 -->
+      <div class="chat-plus-panel" id="chat-plus-panel">
+        <div class="chat-plus-grid">
+          <div class="chat-plus-item" data-plus="image">
+            <div class="chat-plus-item-icon">🖼</div>
+            <span class="chat-plus-item-label">图片</span>
+          </div>
+          <div class="chat-plus-item" data-plus="redpacket">
+            <div class="chat-plus-item-icon">🧧</div>
+            <span class="chat-plus-item-label">红包</span>
+          </div>
+          <div class="chat-plus-item" data-plus="subconscious">
+            <div class="chat-plus-item-icon">💭</div>
+            <span class="chat-plus-item-label">潜意识</span>
+          </div>
+          <div class="chat-plus-item" data-plus="decide">
+            <div class="chat-plus-item-icon">🎲</div>
+            <span class="chat-plus-item-label">替我决定</span>
+          </div>
+          <div class="chat-plus-item" data-plus="doodle">
+            <div class="chat-plus-item-icon">🎨</div>
+            <span class="chat-plus-item-label">涂鸦</span>
+          </div>
+          <div class="chat-plus-item" data-plus="gift">
+            <div class="chat-plus-item-icon">🎁</div>
+            <span class="chat-plus-item-label">礼物</span>
+          </div>
+          <div class="chat-plus-item" data-plus="survey">
+            <div class="chat-plus-item-icon">📋</div>
+            <span class="chat-plus-item-label">问卷</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部输入栏 -->
+      <div class="chat-input-bar">
+        <button class="chat-emoji-btn" id="chat-emoji-btn" title="表情包">🤍</button>
+        <input type="text" class="chat-input" id="chat-input" placeholder="输入消息..." autocomplete="off">
+        <button class="chat-send-btn" id="chat-send-btn" title="发送">
+          <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z" fill="currentColor"/></svg>
+        </button>
+        <button class="chat-plus-btn" id="chat-plus-btn" title="更多">➕</button>
+      </div>
+    </div>
+
+    <!-- ===== 聊天设置页 ===== -->
+    <div id="chat-settings" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-settings-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">聊天设置</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="chat-settings-menu">
+          <div class="chat-settings-item" id="chat-stg-avatar">昵称头像<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="chat-settings-item" id="chat-stg-reply">回复库<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="chat-settings-item" id="chat-stg-search">查找<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="chat-settings-item" id="chat-stg-fav">收藏<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="chat-settings-item" id="chat-stg-freq">频率<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="chat-settings-item" id="chat-stg-beauty">美化<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 昵称头像设置 ===== -->
+    <div id="chat-avatar-settings" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-avatar-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">昵称头像</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="chat-avatar-setting">
+          <div class="chat-avatar-preview">
+            <div class="chat-avatar-preview-item">
+              <div class="chat-avatar-preview-img" id="chat-avatar-me-preview"><img id="chat-avatar-me-img" src="" style="display:none"></div>
+              <span class="chat-avatar-preview-label">我</span>
+            </div>
+            <div class="chat-avatar-preview-item">
+              <div class="chat-avatar-preview-img" id="chat-avatar-other-preview"><img id="chat-avatar-other-img" src="" style="display:none"></div>
+              <span class="chat-avatar-preview-label">对方</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>我的昵称</label>
+            <input type="text" class="chat-input-field" id="chat-my-nickname" placeholder="输入我的昵称">
+          </div>
+          <div class="input-group">
+            <label>对方昵称</label>
+            <input type="text" class="chat-input-field" id="chat-other-nickname" placeholder="输入对方昵称">
+          </div>
+          <div class="input-group">
+            <label>我的头像</label>
+            <div style="display:flex;gap:8px">
+              <button class="chat-btn chat-btn-outline chat-btn-sm" id="chat-my-avatar-file">相册</button>
+              <button class="chat-btn chat-btn-outline chat-btn-sm" id="chat-my-avatar-url">URL</button>
+              <input type="file" id="chat-my-avatar-input" accept="image/*" hidden>
+            </div>
+            <input type="text" class="chat-input-field" id="chat-my-avatar-url-input" placeholder="或输入图片URL" style="margin-top:4px">
+          </div>
+          <div class="input-group">
+            <label>对方头像</label>
+            <div style="display:flex;gap:8px">
+              <button class="chat-btn chat-btn-outline chat-btn-sm" id="chat-other-avatar-file">相册</button>
+              <button class="chat-btn chat-btn-outline chat-btn-sm" id="chat-other-avatar-url">URL</button>
+              <input type="file" id="chat-other-avatar-input" accept="image/*" hidden>
+            </div>
+            <input type="text" class="chat-input-field" id="chat-other-avatar-url-input" placeholder="或输入图片URL" style="margin-top:4px">
+          </div>
+          <div class="chat-freq-item">
+            <span>全局适用</span>
+            <div class="toggle-switch" id="chat-avatar-global"></div>
+          </div>
+          <div class="range-group">
+            <div class="range-label"><span>头像方圆</span><span id="chat-avatar-radius-val">4px</span></div>
+            <input type="range" class="range-input" id="chat-avatar-radius" min="0" max="24" value="4">
+          </div>
+          <div class="chat-freq-item">
+            <span>显示聊天头像</span>
+            <div class="toggle-switch on" id="chat-show-avatar"></div>
+          </div>
+          <div class="chat-freq-item">
+            <span>每条消息都显示头像</span>
+            <div class="toggle-switch on" id="chat-each-avatar"></div>
+          </div>
+          <div class="chat-freq-item">
+            <span>头像透明</span>
+            <div class="toggle-switch" id="chat-avatar-transparent"></div>
+          </div>
+          <div class="range-group">
+            <div class="range-label"><span>头像尺寸</span><span id="chat-avatar-size-val">36px</span></div>
+            <input type="range" class="range-input" id="chat-avatar-size" min="24" max="64" value="36">
+          </div>
+          <div class="input-group">
+            <label>头像对齐方式</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="chat-btn chat-btn-sm chat-btn-outline active" data-align="top">顶部</button>
+              <button class="chat-btn chat-btn-sm chat-btn-outline" data-align="center">居中</button>
+              <button class="chat-btn chat-btn-sm chat-btn-outline" data-align="bottom">底部</button>
+              <button class="chat-btn chat-btn-sm chat-btn-outline" data-align="custom">自定义</button>
+            </div>
+          </div>
+          <div class="range-group" id="chat-avatar-offset-group" style="display:none">
+            <div class="range-label"><span>偏移量</span><span id="chat-avatar-offset-val">0px</span></div>
+            <input type="range" class="range-input" id="chat-avatar-offset" min="0" max="80" value="0">
+          </div>
+          <div style="display:flex;gap:12px;margin-top:8px">
+            <button class="chat-btn chat-btn-ghost" id="chat-avatar-reset">重置</button>
+            <button class="chat-btn chat-btn-primary" style="flex:1" id="chat-avatar-save">保存</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 聊天回复库 ===== -->
+    <div id="chat-reply-library" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-reply-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">回复库</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="chat-reply-categories">
+          <div class="chat-reply-cat-item" id="chat-reply-wordcard">字卡 <span class="chat-reply-cat-count" id="chat-reply-count-wordcard">0 条</span></div>
+          <div class="chat-reply-cat-item" id="chat-reply-status">状态 <span class="chat-reply-cat-count" id="chat-reply-count-status">0 条</span></div>
+          <div class="chat-reply-cat-item" id="chat-reply-poke">拍一拍 <span class="chat-reply-cat-count" id="chat-reply-count-poke">0 条</span></div>
+          <div class="chat-reply-cat-item" id="chat-reply-emoji">表情包 <span class="chat-reply-cat-count" id="chat-reply-count-emoji">0 条</span></div>
+          <div class="chat-reply-cat-item" id="chat-reply-mp3">MP3 <span class="chat-reply-cat-count" id="chat-reply-count-mp3">0 条</span></div>
+          <div class="chat-reply-cat-item" id="chat-reply-mp4">MP4 <span class="chat-reply-cat-count" id="chat-reply-count-mp4">0 条</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 字卡管理页 ===== -->
+    <div id="chat-wordcard-page" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-wordcard-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">字卡</span>
+        <button class="chat-subpage-header-right" id="chat-wordcard-export" title="导出">📤</button>
+        <button class="chat-subpage-header-right" id="chat-wordcard-import" title="导入">📥</button>
+        <input type="file" id="chat-wordcard-import-file" accept=".json" hidden>
+      </div>
+      <div class="chat-wordcard-groups" id="chat-wordcard-groups">
+        <span class="chat-wordcard-group-tag active" data-group="default">默认</span>
+        <span class="chat-wordcard-group-tag" id="chat-wordcard-add-group">+ 添加分组</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="input-group">
+          <textarea class="chat-textarea" id="chat-wordcard-textarea" placeholder="每行一个字卡，可一次输入多行"></textarea>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:8px">
+          <button class="chat-btn chat-btn-outline" id="chat-wordcard-view">详情</button>
+          <button class="chat-btn chat-btn-primary" style="flex:1" id="chat-wordcard-add">添加</button>
+        </div>
+        <div class="chat-card-list" id="chat-wordcard-list" style="margin-top:16px"></div>
+      </div>
+      <!-- 添加分组弹窗 -->
+      <div id="chat-group-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;z-index:200;background:rgba(0,0,0,0.4);align-items:center;justify-content:center">
+        <div style="background:#fff;border-radius:16px;padding:24px;width:85%;max-width:320px;display:flex;flex-direction:column;gap:16px">
+          <h3 style="text-align:center;font-size:1rem;color:#333">分组名称</h3>
+          <input type="text" class="chat-input-field" id="chat-group-name-input" placeholder="输入分组名称">
+          <div style="display:flex;gap:10px">
+            <button class="chat-btn chat-btn-ghost" style="flex:1" id="chat-group-cancel">取消</button>
+            <button class="chat-btn chat-btn-primary" style="flex:1" id="chat-group-confirm">确认</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 状态回复库 ===== -->
+    <div id="chat-status-reply-page" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-status-reply-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">状态</span>
+        <button class="chat-subpage-header-right" id="chat-status-settings-btn" title="状态设置">✜</button>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="input-group">
+          <textarea class="chat-textarea" id="chat-status-textarea" placeholder="每行一个字卡，可一次输入多行"></textarea>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:8px">
+          <button class="chat-btn chat-btn-outline" id="chat-status-view">详情</button>
+          <button class="chat-btn chat-btn-primary" style="flex:1" id="chat-status-add">添加</button>
+        </div>
+        <div class="chat-card-list" id="chat-status-list" style="margin-top:16px"></div>
+      </div>
+    </div>
+
+    <!-- 状态设置 -->
+    <div id="chat-status-settings" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-status-settings-back-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">状态设置</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="range-group">
+          <div class="range-label"><span>最短间隔</span><span id="chat-status-min-val">30分钟</span></div>
+          <input type="range" class="range-input" id="chat-status-min" min="1" max="480" value="30">
+        </div>
+        <div class="range-group">
+          <div class="range-label"><span>最长间隔</span><span id="chat-status-max-val">120分钟</span></div>
+          <input type="range" class="range-input" id="chat-status-max" min="1" max="480" value="120">
+        </div>
+        <div class="input-group">
+          <label>状态格式</label>
+          <div id="chat-status-formats" style="display:flex;flex-direction:column;gap:8px">
+            <div class="chat-freq-item"><span>1. 状态</span><div class="toggle-switch on" data-format="0"></div></div>
+            <div class="chat-freq-item"><span>2. 昵称+当前在+状态</span><div class="toggle-switch" data-format="1"></div></div>
+            <div class="chat-freq-item"><span>3. 我在+状态</span><div class="toggle-switch" data-format="2"></div></div>
+            <div class="chat-freq-item"><span>4. 老婆，+我在+状态</span><div class="toggle-switch" data-format="3"></div></div>
+            <div class="chat-freq-item"><span>5. 宝宝，+我在+状态</span><div class="toggle-switch" data-format="4"></div></div>
+            <div class="chat-freq-item"><span>6. 我的昵称，+我在+状态</span><div class="toggle-switch" data-format="5"></div></div>
+            <div class="chat-freq-item"><span>7. 随机格式</span><div class="toggle-switch" data-format="random"></div></div>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>字体颜色</label>
+          <input type="color" class="chat-color-input" id="chat-status-color" value="#999999">
+        </div>
+        <div class="input-group">
+          <label>装饰（emoji）</label>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span>前:</span>
+            <input type="text" class="chat-input-field" id="chat-status-decor-before" placeholder="emoji" style="width:60px;text-align:center">
+            <span>后:</span>
+            <input type="text" class="chat-input-field" id="chat-status-decor-after" placeholder="emoji" style="width:60px;text-align:center">
+          </div>
+        </div>
+        <button class="chat-btn chat-btn-primary" style="width:100%;margin-top:12px" id="chat-status-settings-save">保存</button>
+      </div>
+    </div>
+
+    <!-- ===== 拍一拍回复库 ===== -->
+    <div id="chat-poke-reply-page" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-poke-reply-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">拍一拍</span>
+        <button class="chat-subpage-header-right" id="chat-poke-settings-btn" title="设置">✜</button>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="input-group">
+          <textarea class="chat-textarea" id="chat-poke-textarea" placeholder="每行一个拍一拍字卡，可一次输入多行"></textarea>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:8px">
+          <button class="chat-btn chat-btn-outline" id="chat-poke-view">详情</button>
+          <button class="chat-btn chat-btn-primary" style="flex:1" id="chat-poke-add">添加</button>
+        </div>
+        <div class="chat-card-list" id="chat-poke-list" style="margin-top:16px"></div>
+      </div>
+    </div>
+
+    <!-- 拍一拍设置 -->
+    <div id="chat-poke-settings" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-poke-settings-back-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">拍一拍设置</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="input-group">
+          <label>字体颜色</label>
+          <input type="color" class="chat-color-input" id="chat-poke-color" value="#999999">
+        </div>
+        <div class="input-group">
+          <label>装饰（emoji）</label>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span>前:</span>
+            <input type="text" class="chat-input-field" id="chat-poke-decor-before" placeholder="emoji" style="width:60px;text-align:center">
+            <span>后:</span>
+            <input type="text" class="chat-input-field" id="chat-poke-decor-after" placeholder="emoji" style="width:60px;text-align:center">
+          </div>
+        </div>
+        <button class="chat-btn chat-btn-primary" style="width:100%;margin-top:12px" id="chat-poke-settings-save">保存</button>
+      </div>
+    </div>
+
+    <!-- ===== 表情包管理 ===== -->
+    <div id="chat-emoji-mgr" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-emoji-mgr-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">表情包</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div style="display:flex;gap:10px;margin-bottom:16px">
+          <button class="chat-btn chat-btn-primary chat-btn-sm" id="chat-emoji-add-album">相册选取</button>
+          <button class="chat-btn chat-btn-outline chat-btn-sm" id="chat-emoji-add-url">URL直链</button>
+          <input type="file" id="chat-emoji-file-input" accept="image/*" multiple hidden>
+        </div>
+        <div id="chat-emoji-url-row" style="display:none;margin-bottom:12px">
+          <input type="text" class="chat-input-field" id="chat-emoji-url-input" placeholder="输入表情包URL">
+          <button class="chat-btn chat-btn-primary chat-btn-sm" style="margin-top:6px" id="chat-emoji-url-add">添加</button>
+        </div>
+        <div class="chat-img-gallery" id="chat-emoji-gallery"></div>
+      </div>
+    </div>
+
+    <!-- ===== MP3管理 ===== -->
+    <div id="chat-mp3-page" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-mp3-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">MP3</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="input-group">
+          <label>MP3链接</label>
+          <input type="text" class="chat-input-field" id="chat-mp3-url" placeholder="输入MP3链接">
+        </div>
+        <div class="input-group">
+          <label>文件选择</label>
+          <button class="chat-btn chat-btn-outline chat-btn-sm" id="chat-mp3-file-btn">选择文件</button>
+          <input type="file" id="chat-mp3-file" accept="audio/*" hidden>
+          <span id="chat-mp3-file-name" style="font-size:0.78rem;color:#999;margin-left:8px"></span>
+        </div>
+        <div class="input-group">
+          <label>备注（转文字）</label>
+          <input type="text" class="chat-input-field" id="chat-mp3-note" placeholder="语音转文字内容">
+        </div>
+        <div style="display:flex;gap:12px;margin-top:8px">
+          <button class="chat-btn chat-btn-outline" id="chat-mp3-view">详情</button>
+          <button class="chat-btn chat-btn-primary" style="flex:1" id="chat-mp3-add">添加</button>
+        </div>
+        <div class="chat-card-list" id="chat-mp3-list" style="margin-top:16px"></div>
+      </div>
+    </div>
+
+    <!-- ===== MP4管理 ===== -->
+    <div id="chat-mp4-page" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-mp4-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">MP4</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="input-group">
+          <label>MP4链接</label>
+          <input type="text" class="chat-input-field" id="chat-mp4-url" placeholder="输入MP4链接">
+        </div>
+        <div class="input-group">
+          <label>备注</label>
+          <input type="text" class="chat-input-field" id="chat-mp4-note" placeholder="视频描述">
+        </div>
+        <div style="display:flex;gap:12px;margin-top:8px">
+          <button class="chat-btn chat-btn-outline" id="chat-mp4-view">详情</button>
+          <button class="chat-btn chat-btn-primary" style="flex:1" id="chat-mp4-add">添加</button>
+        </div>
+        <div class="chat-card-list" id="chat-mp4-list" style="margin-top:16px"></div>
+      </div>
+    </div>
+
+    <!-- ===== 查找页面 ===== -->
+    <div id="chat-search" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-search-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">查找</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="chat-settings-menu">
+          <div class="chat-settings-item" id="chat-search-msg">搜索消息<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="chat-settings-item" id="chat-search-time">按时间查找<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 搜索消息子页 -->
+    <div id="chat-search-msg-page" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-search-msg-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">搜索消息</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div style="display:flex;gap:8px;margin-bottom:16px">
+          <input type="text" class="chat-input-field" id="chat-search-msg-input" placeholder="输入搜索内容" style="flex:1">
+          <button class="chat-btn chat-btn-primary" id="chat-search-msg-btn">查找</button>
+        </div>
+        <div class="chat-search-results" id="chat-search-msg-results"></div>
+      </div>
+    </div>
+
+    <!-- 按时间查找 -->
+    <div id="chat-search-time-page" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-search-time-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">按时间查找</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="chat-calendar" id="chat-search-calendar"></div>
+      </div>
+    </div>
+
+    <!-- ===== 收藏页面 ===== -->
+    <div id="chat-favorites" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-fav-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">收藏</span>
+        <button class="chat-subpage-header-right" id="chat-fav-search-btn" title="搜索">🔍</button>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="chat-fav-list" id="chat-fav-list"></div>
+      </div>
+    </div>
+
+    <!-- 收藏搜索 -->
+    <div id="chat-fav-search" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-fav-search-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">搜索收藏</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div style="display:flex;gap:8px;margin-bottom:16px">
+          <input type="text" class="chat-input-field" id="chat-fav-search-input" placeholder="输入搜索内容" style="flex:1">
+          <button class="chat-btn chat-btn-primary" id="chat-fav-search-btn-submit">查找</button>
+        </div>
+        <div class="chat-search-results" id="chat-fav-search-results"></div>
+      </div>
+    </div>
+
+    <!-- ===== 频率设置 ===== -->
+    <div id="chat-frequency" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-freq-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">频率</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="chat-freq-section">
+          <div class="chat-freq-item"><span>回复速度</span></div>
+          <div class="range-group">
+            <div class="range-label"><span>最短等待</span><span id="chat-reply-min-val">3秒</span></div>
+            <input type="range" class="range-input" id="chat-reply-min" min="1" max="360" value="3">
+          </div>
+          <div class="range-group">
+            <div class="range-label"><span>最长等待</span><span id="chat-reply-max-val">60秒</span></div>
+            <input type="range" class="range-input" id="chat-reply-max" min="1" max="360" value="60">
+          </div>
+        </div>
+
+        <div class="chat-freq-section">
+          <div class="chat-freq-item">
+            <span>已读不回</span>
+            <div class="toggle-switch" id="chat-read-ignore"></div>
+          </div>
+        </div>
+
+        <div class="chat-freq-section">
+          <div class="chat-freq-item">
+            <span>主动发送</span>
+            <div class="toggle-switch" id="chat-active-send"></div>
+          </div>
+          <div class="chat-freq-sub" id="chat-active-send-sub">
+            <div class="range-group">
+              <div class="range-label"><span>消息节奏</span><span id="chat-active-interval-val">7分钟</span></div>
+              <input type="range" class="range-input" id="chat-active-interval" min="1" max="360" value="7">
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-freq-section">
+          <div class="chat-freq-item">
+            <span>拼字卡</span>
+            <div class="toggle-switch" id="chat-combine-cards"></div>
+          </div>
+          <div class="chat-freq-sub" id="chat-combine-cards-sub">
+            <div class="range-group">
+              <div class="range-label"><span>拼字卡数量</span><span id="chat-combine-min-val">1</span> - <span id="chat-combine-max-val">2</span> 条</div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center">
+              <input type="range" class="range-input" id="chat-combine-min" min="1" max="10" value="1" style="flex:1">
+              <span>至</span>
+              <input type="range" class="range-input" id="chat-combine-max" min="1" max="10" value="2" style="flex:1">
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-freq-section">
+          <div class="chat-freq-item">
+            <span>已读戳</span>
+            <div class="toggle-switch" id="chat-read-stamp"></div>
+          </div>
+          <div class="chat-freq-sub" id="chat-read-stamp-sub">
+            <div class="input-group">
+              <label>字体颜色</label>
+              <input type="color" class="chat-color-input" id="chat-read-stamp-color" value="#b0b0b0">
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-freq-section">
+          <div class="chat-freq-item">
+            <span>时间戳</span>
+            <div class="toggle-switch on" id="chat-timestamp"></div>
+          </div>
+          <div class="chat-freq-sub show" id="chat-timestamp-sub">
+            <div class="input-group">
+              <label>展现方式</label>
+              <div style="display:flex;gap:8px">
+                <button class="chat-btn chat-btn-sm chat-btn-outline active" data-ts="center">居中显示</button>
+                <button class="chat-btn chat-btn-sm chat-btn-outline" data-ts="bottom">消息下方</button>
+              </div>
+            </div>
+            <div class="input-group">
+              <label>显示格式</label>
+              <div style="display:flex;gap:8px">
+                <button class="chat-btn chat-btn-sm chat-btn-outline active" data-ts-format="24h">24小时制</button>
+                <button class="chat-btn chat-btn-sm chat-btn-outline" data-ts-format="12h">12小时制</button>
+              </div>
+            </div>
+            <div class="input-group">
+              <label>字体颜色</label>
+              <input type="color" class="chat-color-input" id="chat-timestamp-color" value="#b0b0b0">
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-freq-section">
+          <div class="chat-freq-item">
+            <span>消息提示音</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="chat-btn chat-btn-outline chat-btn-sm" id="chat-sound-file">文件选择</button>
+            <input type="file" id="chat-sound-file-input" accept="audio/*" hidden>
+            <input type="text" class="chat-input-field" id="chat-sound-url" placeholder="或MP3链接" style="flex:1">
+          </div>
+        </div>
+
+        <div class="chat-freq-section">
+          <div class="chat-freq-item">
+            <span>聊天记录备份与导入</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="chat-btn chat-btn-outline chat-btn-sm" id="chat-backup-export">导出备份</button>
+            <button class="chat-btn chat-btn-outline chat-btn-sm" id="chat-backup-import">导入备份</button>
+            <input type="file" id="chat-backup-import-file" accept=".json" hidden>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 美化页面 ===== -->
+    <div id="chat-beauty" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-beauty-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">美化</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="chat-beauty-section">
+          <div class="chat-beauty-item" id="chat-beauty-bg">聊天背景<svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="chat-beauty-item" id="chat-beauty-font">字体<svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="chat-beauty-item" id="chat-beauty-bubble">气泡CSS<svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="chat-beauty-item" id="chat-beauty-chatcss">聊天CSS<svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 聊天背景 -->
+    <div id="chat-beauty-bg-page" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-beauty-bg-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">聊天背景</span>
+        <button class="chat-subpage-header-right" id="chat-beauty-bg-add" title="添加">添加</button>
+        <input type="file" id="chat-beauty-bg-input" accept="image/*" multiple hidden>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="chat-bg-gallery" id="chat-bg-gallery"></div>
+      </div>
+    </div>
+
+    <!-- 字体设置 -->
+    <div id="chat-beauty-font-page" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-beauty-font-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">字体</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="input-group">
+          <label>字体链接</label>
+          <input type="text" class="chat-input-field" id="chat-font-url" placeholder="https://files.catbox.moe/xxx.ttf">
+        </div>
+        <button class="chat-btn chat-btn-primary" style="width:100%;margin-top:12px" id="chat-font-save">保存</button>
+      </div>
+    </div>
+
+    <!-- 气泡CSS -->
+    <div id="chat-beauty-bubble-page" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-beauty-bubble-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">气泡CSS</span>
+      </div>
+      <div class="chat-subpage-body">
+        <textarea class="chat-textarea" id="chat-bubble-css" placeholder="输入气泡CSS代码..." style="min-height:200px"></textarea>
+        <button class="chat-btn chat-btn-primary" style="width:100%;margin-top:12px" id="chat-bubble-save">保存</button>
+      </div>
+    </div>
+
+    <!-- 聊天CSS -->
+    <div id="chat-beauty-chatcss-page" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-beauty-chatcss-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">聊天CSS</span>
+      </div>
+      <div class="chat-subpage-body">
+        <textarea class="chat-textarea" id="chat-page-css" placeholder="输入聊天CSS代码..." style="min-height:200px"></textarea>
+        <button class="chat-btn chat-btn-primary" style="width:100%;margin-top:12px" id="chat-page-css-save">保存</button>
+      </div>
+    </div>
+
+    <!-- ===== 红包页面 ===== -->
+    <div id="chat-redpacket-page" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-redpacket-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">红包</span>
+        <button class="chat-subpage-header-right" id="chat-redpacket-settings" title="设置">✜</button>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="chat-redpacket-card" style="margin:0 auto;width:100%">
+          <div class="input-group">
+            <label>金额</label>
+            <input type="number" class="chat-input-field" id="chat-rp-amount" placeholder="输入金额" min="0.01" step="0.01">
+          </div>
+          <div class="input-group">
+            <label>祝福语</label>
+            <input type="text" class="chat-input-field" id="chat-rp-blessing" placeholder="恭喜发财，大吉大利">
+          </div>
+          <div class="input-group">
+            <label>表情包</label>
+            <button class="chat-btn chat-btn-outline chat-btn-sm" id="chat-rp-emoji-btn">选择表情包</button>
+            <div id="chat-rp-emoji-preview" style="margin-top:4px"></div>
+          </div>
+          <button class="chat-btn chat-btn-primary" style="width:100%" id="chat-rp-send">发送红包</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 红包设置 -->
+    <div id="chat-redpacket-settings-page" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-redpacket-settings-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">红包设置</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="chat-settings-menu">
+          <div class="chat-settings-item" id="chat-rp-stg-blessing">祝福语<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="chat-settings-item" id="chat-rp-stg-balance">对方余额<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="chat-settings-item" id="chat-rp-stg-mybalance">我的余额<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="chat-settings-item" id="chat-rp-stg-css">红包样式CSS<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 红包祝福语管理 -->
+    <div id="chat-rp-blessing-page" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-rp-blessing-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">祝福语</span>
+        <button class="chat-subpage-header-right" id="chat-rp-blessing-export" title="导出">📤</button>
+        <button class="chat-subpage-header-right" id="chat-rp-blessing-import" title="导入">📥</button>
+        <input type="file" id="chat-rp-blessing-import-file" accept=".json" hidden>
+      </div>
+      <div class="chat-wordcard-groups" id="chat-rp-blessing-groups">
+        <span class="chat-wordcard-group-tag active" data-group="default">默认</span>
+        <span class="chat-wordcard-group-tag" id="chat-rp-blessing-add-group">+ 添加分组</span>
+      </div>
+      <div class="chat-subpage-body">
+        <div class="input-group">
+          <textarea class="chat-textarea" id="chat-rp-blessing-textarea" placeholder="每行一条祝福语，可一次输入多行"></textarea>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:8px">
+          <button class="chat-btn chat-btn-outline" id="chat-rp-blessing-view">详情</button>
+          <button class="chat-btn chat-btn-primary" style="flex:1" id="chat-rp-blessing-add">添加</button>
+        </div>
+        <div class="chat-card-list" id="chat-rp-blessing-list" style="margin-top:16px"></div>
+      </div>
+    </div>
+
+    <!-- 红包CSS -->
+    <div id="chat-rp-css-page" class="chat-subpage">
+      <div class="chat-subpage-header">
+        <button class="chat-subpage-back" id="chat-rp-css-back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="chat-subpage-title">红包CSS</span>
+      </div>
+      <div class="chat-subpage-body">
+        <textarea class="chat-textarea" id="chat-rp-css-textarea" placeholder="输入红包CSS代码..." style="min-height:200px"></textarea>
+        <button class="chat-btn chat-btn-primary" style="width:100%;margin-top:12px" id="chat-rp-css-save">保存</button>
+      </div>
+    </div>
+
+    <!-- 消息操作弹窗 -->
+    <div class="chat-msg-action-overlay" id="chat-msg-action-overlay">
+      <div class="chat-msg-action-sheet">
+        <button class="chat-msg-action-btn" id="chat-msg-action-detail">详细信息</button>
+        <button class="chat-msg-action-btn" id="chat-msg-action-jump">跳转</button>
+        <button class="chat-msg-action-btn chat-msg-action-cancel" id="chat-msg-action-cancel">取消</button>
+      </div>
+    </div>
+
+    <!-- 删除确认弹窗 -->
+    <div id="chat-delete-confirm" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;z-index:200;background:rgba(0,0,0,0.4);align-items:center;justify-content:center">
+      <div style="background:#fff;border-radius:16px;padding:24px;width:85%;max-width:300px;text-align:center">
+        <p style="font-size:0.95rem;color:#333;margin-bottom:16px" id="chat-delete-msg">是否删除？</p>
+        <div style="display:flex;gap:10px">
+          <button class="chat-btn chat-btn-ghost" style="flex:1" id="chat-delete-no">否</button>
+          <button class="chat-btn chat-btn-danger" style="flex:1" id="chat-delete-yes">是</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 图片发送 -->
+    <input type="file" id="chat-img-input" accept="image/*" hidden>
+
+    <!-- ===== 音乐源选择弹窗 ===== -->
+    <div class="modal-overlay" id="music-source-overlay">
+      <div class="modal-card">
+        <div class="modal-header-row">
+          <h3 class="modal-title">选择音乐源</h3>
+          <button class="modal-close-btn" id="music-source-close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="music-source-option" id="source-netease">
+            <span class="music-source-option-icon">🔴</span>
+            <div class="music-source-option-info">
+              <div class="music-source-option-name">网易云音乐</div>
+              <div class="music-source-option-desc">扫码登录后搜索海量曲库</div>
+            </div>
+            <span class="music-source-option-status" id="netease-status">未登录</span>
+          </div>
+          <div class="music-source-option" id="source-qq">
+            <span class="music-source-option-icon">🟢</span>
+            <div class="music-source-option-info">
+              <div class="music-source-option-name">QQ音乐</div>
+              <div class="music-source-option-desc">跳转至QQ音乐网页版</div>
+            </div>
+            <span class="music-source-option-arrow">›</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 网易云扫码登录弹窗 ===== -->
+    <div class="modal-overlay" id="qr-login-overlay">
+      <div class="modal-card" style="text-align:center">
+        <div class="modal-header-row">
+          <h3 class="modal-title">网易云音乐登录</h3>
+          <button class="modal-close-btn" id="qr-login-close">✕</button>
+        </div>
+        <div class="modal-body" style="display:flex;flex-direction:column;align-items:center;gap:16px">
+          <div class="qr-code-container" id="qr-code-container">
+            <img id="qr-code-img" src="" alt="QR Code" style="width:200px;height:200px;border-radius:12px">
+            <div class="qr-loading" id="qr-loading">加载中...</div>
+            <div class="qr-expired" id="qr-expired" style="display:none">
+              <div style="font-size:3rem;margin-bottom:12px">⏰</div>
+              <div>二维码已过期</div>
+              <button class="neu-btn-sm" id="qr-refresh-btn" style="margin-top:12px">刷新二维码</button>
+            </div>
+            <div class="qr-success" id="qr-success" style="display:none">
+              <div style="font-size:3rem;margin-bottom:12px">✅</div>
+              <div>登录成功！</div>
+            </div>
+          </div>
+          <p style="font-size:0.85rem;color:#7b8794" id="qr-status">请使用网易云音乐App扫描二维码</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 网易云搜索弹窗 ===== -->
+    <div class="modal-overlay" id="netease-search-overlay">
+      <div class="modal-card">
+        <div class="modal-header-row">
+          <h3 class="modal-title">搜索网易云歌曲</h3>
+          <button class="modal-close-btn" id="netease-search-close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="input-group" style="display:flex;gap:10px">
+            <input type="text" id="netease-search-input" class="neu-input" placeholder="输入歌名或歌手..." style="flex:1">
+            <button class="neu-btn primary" id="netease-search-btn">搜索</button>
+          </div>
+          <div class="netease-search-results" id="netease-search-results" style="max-height:320px;overflow-y:auto;margin-top:16px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 网易云我的音乐库弹窗 ===== -->
+    <div class="modal-overlay" id="netease-library-overlay">
+      <div class="modal-card">
+        <div class="modal-header-row">
+          <h3 class="modal-title">我的音乐</h3>
+          <button class="modal-close-btn" id="netease-library-close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="netease-profile" id="netease-profile"></div>
+          <div class="netease-quick">
+            <button class="neu-btn-sm" id="ne-fm-btn">🎧 私人漫游</button>
+            <button class="neu-btn-sm" id="ne-like-btn">❤️ 我喜欢的</button>
+          </div>
+          <div class="netease-section-title">我的歌单</div>
+          <div class="netease-playlist-list" id="netease-playlist-list">
+            <div class="song-list-empty">加载歌单中...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 添加到歌单弹窗 ===== -->
+    <div class="modal-overlay" id="netease-add-overlay">
+      <div class="modal-card">
+        <div class="modal-header-row">
+          <h3 class="modal-title">添加到歌单</h3>
+          <button class="modal-close-btn" id="netease-add-close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div id="netease-add-song-name" style="font-size:0.85rem;color:#7b8794;margin-bottom:12px"></div>
+          <div class="netease-playlist-list" id="netease-add-list" style="max-height:200px;overflow-y:auto"></div>
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <input type="text" id="netease-new-pl-name" class="neu-input" placeholder="新建歌单名称" style="flex:1">
+            <button class="neu-btn primary" id="netease-new-pl-btn">新建并添加</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 添加歌曲弹窗 ===== -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal-card" id="modal-card">
+        <h3 class="modal-title">添加歌曲</h3>
+        <div class="modal-body">
+          <div class="input-group">
+            <label>歌名</label>
+            <input type="text" id="input-song-name" class="neu-input" placeholder="输入歌曲名称">
+          </div>
+          <div class="input-group">
+            <label>备注</label>
+            <input type="text" id="input-song-note" class="neu-input" placeholder="歌手、专辑等备注信息">
+          </div>
+          <div class="input-group">
+            <label>MP3 链接</label>
+            <input type="text" id="input-song-url" class="neu-input" placeholder="https://example.com/song.mp3">
+          </div>
+          <div class="input-group">
+            <label>封面图片</label>
+            <div class="cover-input-row">
+              <button type="button" class="neu-btn-sm" id="btn-cover-file">选择文件</button>
+              <input type="file" id="input-cover-file" accept="image/*" hidden>
+              <span class="cover-file-name" id="cover-file-name">未选择文件</span>
+            </div>
+            <input type="text" id="input-cover-url" class="neu-input" placeholder="或输入图片URL（图床链接）">
+            <div class="cover-preview" id="cover-preview">
+              <img id="cover-preview-img" src="" alt="封面预览" style="display:none">
+              <span class="cover-preview-placeholder" id="cover-preview-placeholder">预览</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>歌单</label>
+            <select id="input-song-playlist" class="neu-input">
+              <option value="default">默认歌单</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="neu-btn" id="modal-cancel">取消</button>
+          <button class="neu-btn primary" id="modal-confirm">确认添加</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 新建歌单弹窗 ===== -->
+    <div class="modal-overlay" id="playlist-modal-overlay">
+      <div class="modal-card" id="playlist-modal-card">
+        <h3 class="modal-title">新建歌单</h3>
+        <div class="modal-body">
+          <div class="input-group">
+            <label>歌单名称</label>
+            <input type="text" id="input-playlist-name" class="neu-input" placeholder="输入歌单名称">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="neu-btn" id="playlist-modal-cancel">取消</button>
+          <button class="neu-btn primary" id="playlist-modal-confirm">确认创建</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="js/clock.js"></script>
+  <script src="js/music.js?v=20261215e"></script>
+  <script src="js/report.js"></script>
+  <script src="js/chat.js?v=20261119a"></script>
+  <script src="js/app.js?v=20261119a"></script>
+</body>
+</html>

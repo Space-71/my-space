@@ -1,0 +1,6 @@
+node_modules/
+music-api/node_modules/
+.trae-html-share-packages/
+.DS_Store
+*.log
+nohup.out
